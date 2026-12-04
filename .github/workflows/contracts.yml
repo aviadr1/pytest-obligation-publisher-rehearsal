@@ -14,6 +14,7 @@ jobs:
         run: uv run --no-project --with-requirements requirements.txt pytest -q --due-work-profile-report=profiles.json --junitxml=junit.xml
       - uses: gigaverse-app/pytest-obligation/collect@v1
         id: inventory
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
         with:
           application-paths: test_contract.py
           pytest-command: uv run --no-project --with-requirements requirements.txt pytest
