@@ -16,7 +16,7 @@ jobs:
       group: rehearsal-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
       cancel-in-progress: false
     steps:
-      - uses: gigaverse-app/pytest-obligation/publish@03273d99b1dec050aeeab8175ade23e8927d7c1a
+      - uses: gigaverse-app/pytest-obligation/publish@v1
         id: publish
         with:
           sticky-key: rehearsal

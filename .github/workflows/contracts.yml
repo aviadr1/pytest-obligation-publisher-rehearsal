@@ -11,11 +11,11 @@ jobs:
       - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
       - name: Run real generated contract tests
         id: tests
-        run: uv run --no-project --with "pytest-obligation @ git+https://github.com/gigaverse-app/pytest-obligation.git@03273d99b1dec050aeeab8175ade23e8927d7c1a#subdirectory=package" pytest -q --due-work-profile-report=profiles.json --junitxml=junit.xml
+        run: uv run --no-project --with "pytest-obligation>=1,<2" pytest -q --due-work-profile-report=profiles.json --junitxml=junit.xml
       - name: Stage and upload the report
         id: report
         if: always()
-        uses: gigaverse-app/pytest-obligation/report@03273d99b1dec050aeeab8175ade23e8927d7c1a
+        uses: gigaverse-app/pytest-obligation/report@v1
         with:
           report-path: profiles.json
           expected-reports: '1'
