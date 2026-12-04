@@ -25,9 +25,13 @@ jobs:
           PUBLISHED: ${{ steps.publish.outputs.published }}
           PR: ${{ steps.publish.outputs.pull-request }}
           MARKDOWN: ${{ steps.publish.outputs.markdown-path }}
+          RUN_ATTEMPT_URL: ${{ github.event.workflow_run.html_url }}/attempts/${{ github.event.workflow_run.run_attempt }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: |
           test "$PUBLISHED" = true
           test -n "$PR"
-          grep -F "GitHub workflow: $CONCLUSION" "$MARKDOWN"
+          grep -Fq "]($RUN_ATTEMPT_URL)" "$MARKDOWN"
+          if [[ "$CONCLUSION" != success ]]; then
+            grep -Fxq "> **GitHub reports: $CONCLUSION.**" "$MARKDOWN"
+          fi
           if grep -Eq 'Evidence unavailable|FORGED MARKDOWN|evil.invalid|blob/dddddddd' "$MARKDOWN"; then exit 1; fi
