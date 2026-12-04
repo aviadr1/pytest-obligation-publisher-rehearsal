@@ -11,13 +11,20 @@ jobs:
       - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9
       - name: Run real generated contract tests
         id: tests
-        run: uv run --no-project --with "pytest-obligation>=1,<2" pytest -q --due-work-profile-report=profiles.json --junitxml=junit.xml
+        run: uv run --no-project --with-requirements requirements.txt pytest -q --due-work-profile-report=profiles.json --junitxml=junit.xml
+      - uses: gigaverse-app/pytest-obligation/collect@v1
+        id: inventory
+        with:
+          application-paths: test_contract.py
+          pytest-command: uv run --no-project --with-requirements requirements.txt pytest
       - name: Stage and upload the report
         id: report
         if: always()
         uses: gigaverse-app/pytest-obligation/report@v1
         with:
           report-path: profiles.json
+          inventory-path: ${{ steps.inventory.outputs.inventory-path }}
+          junit-path: junit.xml
           expected-reports: '1'
           sticky-key: rehearsal
           post-comment: 'false'
